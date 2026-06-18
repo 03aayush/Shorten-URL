@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card">
+        <div class="hero">
+          <span class="eyebrow">Fast and simple</span>
+          <h1>URL Shortener</h1>
+          <p>Paste a link below to create a clean, shareable short URL instantly.</p>
+        </div>
+
+        <form id="shortener-form" class="shortener-form">
+          <label class="sr-only" for="url-input">Long URL</label>
+          <input
+            id="url-input"
+            type="text"
+            name="url"
+            placeholder="Enter a long URL"
+            autocomplete="off"
+            required
+          />
+          <button id="submit-button" type="submit">Shorten URL</button>
+        </form>
+
+        <div id="loading-indicator" class="loading hidden">Processing your request…</div>
+
+        <div id="message" class="message" aria-live="polite"></div>
+
+        <div id="result-card" class="result-card hidden">
+          <p class="result-label">Short URL</p>
+          <div class="result-row">
+            <a id="short-url" href="#" target="_blank" rel="noopener" class="result-link"></a>
+            <button id="copy-button" class="copy-button" type="button">Copy</button>
+          </div>
+        </div>
+
+        <section class="recent-section">
+          <div class="recent-header">
+            <h2>Recently generated</h2>
+            <p>URLs created during this session.</p>
+          </div>
+          <div id="recent-list" class="recent-list">
+            <p class="empty-state">No URLs generated yet. Create one to see it here.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
