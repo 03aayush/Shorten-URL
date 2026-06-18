@@ -4,7 +4,7 @@ const URL=require('../models/url')
 async function handleGenerateNewUrl(req,res) {
     const body=req.body;
     if(!body.url) return res.status(400).json({error: 'url is required'})
-    const shortId=nanoid(7);
+    const shortId=nanoid(3);
     await URL.create({
         shortId:shortId,
         redirecturl:body.url,
